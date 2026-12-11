@@ -1,0 +1,90 @@
+# Awesome France Factur-X 2026 & EU E-Invoicing (EN 16931) [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+Curated technical reference, specifications, error-code cheat sheets, open-source libraries, and live developer APIs for **France's mandatory B2B e-invoicing reform (Sept 2026 / Sept 2027)**, **Factur-X / ZUGFeRD PDF/A-3**, **Peppol BIS 3.0 UBL 2.1**, **EU VIES Art. 138**, and **INSEE SIRENE KYB**.
+
+> **Pure Documentation & Open Reference Repository**: Zero local binary distributed; all code snippets are copy-paste REST/YAML/JSON recipes.
+
+---
+
+## 1. France E-Invoicing Calendar (`2026–2027`)
+
+| Milestone | Legal Requirement (Art. 91 Loi de Finances 2024 / CGI) | Scope |
+| :--- | :--- | :--- |
+| **Sept 1, 2026** | **Mandatory reception** of electronic invoices via a certified **Plateforme Agréée (PA / ex-PDP)** | **All French VAT-registered companies** (incl. EI / Micro-entreprises / TPE / PME) |
+| **Sept 1, 2026** | **Mandatory emission** + e-reporting | Large enterprises & ETI |
+| **Sept 1, 2027** | **Mandatory emission** + e-reporting | SMEs (PME), TPE & micro-enterprises |
+
+### 4 Mandatory Mentions Added by Décret n° 2022-1299
+1. **Buyer SIREN** (`BT-47`, 9-digit Luhn-verified).
+2. **Delivery address** (if different from billing address).
+3. **Operation category** (`livraison de biens`, `prestation de services`, or `opération mixte`).
+4. **Option for VAT payment on debits** (`Option pour le paiement de la taxe d'après les débits`), where applicable.
+
+---
+
+## 2. EN 16931 Arithmetic & Rejection Rules Cheat Sheet (CII & Peppol UBL 2.1)
+
+| Rule Code | Business Term | Exact Formula / Constraint | Interactive Fixer |
+| :--- | :--- | :--- | :--- |
+| `BR-02` | `BT-1` Invoice Number | Non-empty unique invoice identifier | [EN 16931 Error Decoder](https://compliance.bltech.tech/fr/erreurs-factur-x-en16931) |
+| `BR-03` | `BT-2` Issue Date | Valid Gregorian calendar date (`YYYYMMDD` format `102` in CII, `YYYY-MM-DD` in UBL 2.1) | [Factur-X Validator](https://compliance.bltech.tech/fr/validateur-factur-x) |
+| `BR-16` | Invoice Lines | At least 1 line item (`IncludedSupplyChainTradeLineItem` / `InvoiceLine`) | [Factur-X Generator](https://compliance.bltech.tech/fr/generateur-factur-x) |
+| `BR-CO-10` | `BT-106` Line Total | $\sum \text{LineNetAmount} = \text{BT-106}$ (tolerance `<= 0.005`) | [Validate PDF/XML](https://compliance.bltech.tech/tools/factur-x-validator) |
+| `BR-CO-13` | `BT-109` Tax Basis | $\text{BT-109} = \text{BT-106} - \text{BT-107 (allowances)} + \text{BT-108 (charges)}$ | [Validate PDF/XML](https://compliance.bltech.tech/tools/factur-x-validator) |
+| `BR-CO-15` | `BT-112` Grand Total | $\text{BT-112} = \text{BT-109} + \text{BT-110 (VAT in invoice currency)}$ | [Validate PDF/XML](https://compliance.bltech.tech/tools/factur-x-validator) |
+| `BR-CO-16` | `BT-115` Due Payable | $\text{BT-115} = \text{BT-112} - \text{BT-113 (prepaid)} + \text{BT-114 (rounding)}$ | [Validate PDF/XML](https://compliance.bltech.tech/tools/factur-x-validator) |
+
+---
+
+## 3. Official Standards & Government Registries
+
+- **[FNFE-MPE Factur-X 1.07 Specification](https://fnfe-mpe.org/factur-x/)** — Official French-German hybrid PDF/A-3 + CII EN 16931 standard.
+- **[CEN EN 16931 Schematron & Validation Artefacts](https://github.com/ConnectingEurope/eInvoicing-EN16931)** — Official European Commission CEF validation rules.
+- **[DGFiP / Impots.gouv.fr E-Invoicing Portal](https://www.impots.gouv.fr/professionnel/je-passe-la-facturation-electronique)** — Official French tax authority specs & PA directory.
+- **[European Commission VIES REST API](https://ec.europa.eu/taxation_customs/vies/)** — Live intra-EU VAT verification & Directive 2006/112/EC Art. 138 `consultation_number`.
+- **[DINUM / INSEE Recherche d'Entreprises API](https://recherche-entreprises.api.gouv.fr/)** — Official French SIREN / SIRET active/ceased legal status API.
+
+---
+
+## 4. Open-Source Libraries & Hosted Compliance APIs
+
+### Open-Source Libraries (Self-Hosted)
+- **[akretion/factur-x](https://github.com/akretion/factur-x)** (Python) — Embed & extract Factur-X XML in PDF/A-3 documents.
+- **[ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject)** (Java) — ZUGFeRD / Factur-X PDF/A-3 writer & validator.
+- **[horstoeko/zugferd](https://github.com/horstoeko/zugferd)** (PHP) — Read/write Factur-X / ZUGFeRD / Order-X documents.
+- **[itplr-kosit/validator](https://github.com/itplr-kosit/validator)** (Java) — Official German KoSIT XRechnung / EN 16931 validator.
+
+### Hosted Stateless APIs, Remote MCP & Automation Templates
+- **[EU/FR 2026 B2B Compliance & Factur-X API (`compliance.bltech.tech`)](https://compliance.bltech.tech/)** — Zero-LLM, stateless Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`13` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with signed SHA-256 receipts:
+  - **Generate EN 16931 Factur-X CII & Peppol UBL 2.1 XML from JSON**: [`POST /v1/generate/facturx-xml`](https://compliance.bltech.tech/tools/facturx-generator) · [Français](https://compliance.bltech.tech/fr/generateur-factur-x)
+  - **Extract & Audit Factur-X PDF/A-3 (`FlateDecode` zip-bomb safe) + Live Seller/Buyer INSEE & VIES Cross-Check**: [`POST /v1/audit/facturx-2026`](https://compliance.bltech.tech/tools/factur-x-validator) · [Français](https://compliance.bltech.tech/fr/validateur-factur-x)
+  - **1-Call EU/FR Supplier KYB (INSEE SIRENE + VIES Art. 138 + SEPA IBAN Fraud Check)**: [`POST /v1/kyb/eu-supplier`](https://compliance.bltech.tech/tools/kyb-supplier) · [Français](https://compliance.bltech.tech/fr/verification-fournisseur-kyb)
+  - **Bulk CSV Batch Validator (SIREN, 31-Country VAT, IBAN)**: [`/tools/batch-validator`](https://compliance.bltech.tech/tools/batch-validator)
+  - **Ready-to-import n8n workflow, Postman v2.1 collection & GitHub Actions CI gate**: [`usernamap/eu-b2b-compliance-mcp`](https://github.com/usernamap/eu-b2b-compliance-mcp)
+
+---
+
+## 5. 31/31 European VAT Formats & Interactive Check-Digit Reference
+
+| Country | Prefix | Local Name | Format | Live Interactive Validator |
+| :--- | :---: | :--- | :--- | :--- |
+| **France** | `FR` | Numéro TVA intracommunautaire | `FR` + 2 chars + 9-digit SIREN | [Validate FR VAT](https://compliance.bltech.tech/vat/fr) |
+| **Germany** | `DE` | USt-IdNr. | `DE` + 9 digits (ISO 7064 Mod 11,10) | [Validate DE VAT](https://compliance.bltech.tech/vat/de) |
+| **Italy** | `IT` | Partita IVA | `IT` + 11 digits (+ province code) | [Validate IT VAT](https://compliance.bltech.tech/vat/it) |
+| **Spain** | `ES` | NIF / CIF / NIE | `ES` + 9 alphanumeric | [Validate ES VAT](https://compliance.bltech.tech/vat/es) |
+| **Netherlands** | `NL` | Btw-identificatienummer | `NL` + 9 digits + `B` + `01..99` | [Validate NL VAT](https://compliance.bltech.tech/vat/nl) |
+| **Belgium** | `BE` | BTW-nummer / TVA | `BE` + 10 digits (Mod 97) | [Validate BE VAT](https://compliance.bltech.tech/vat/be) |
+| **Poland** | `PL` | NIP | `PL` + 10 digits (Mod 11) | [Validate PL VAT](https://compliance.bltech.tech/vat/pl) |
+| **United Kingdom** | `GB` | UK VAT Number | `GB` + 9 or 12 digits (HMRC Mod 97/9755) | [Validate GB VAT](https://compliance.bltech.tech/vat/gb) |
+| **Switzerland** | `CH` | UID / MWST / TVA | `CHE` + 9 digits + `MWST\|TVA\|IVA` | [Validate CH VAT](https://compliance.bltech.tech/vat/ch) |
+| **Austria** | `AT` | UID-Nummer | `ATU` + 8 digits | [Validate AT VAT](https://compliance.bltech.tech/vat/at) |
+| **Ireland** | `IE` | Irish VAT | `IE` + 8 or 9 chars (`W`/`H` rules) | [Validate IE VAT](https://compliance.bltech.tech/vat/ie) |
+| **Portugal** | `PT` | NIF / NIPC | `PT` + 9 digits | [Validate PT VAT](https://compliance.bltech.tech/vat/pt) |
+| **Sweden** | `SE` | Momsregistreringsnummer | `SE` + 10 digits + `01` | [Validate SE VAT](https://compliance.bltech.tech/vat/se) |
+| **Luxembourg** | `LU` | Numéro TVA | `LU` + 8 digits (Mod 89) | [Validate LU VAT](https://compliance.bltech.tech/vat/lu) |
+| **All 31 Jurisdictions** | `EU-27 + XI + GB + CH + NO` | Complete EU+EEA Matrix | Full check-digits + VIES Art. 138 | [AT](https://compliance.bltech.tech/vat/at) · [BG](https://compliance.bltech.tech/vat/bg) · [CY](https://compliance.bltech.tech/vat/cy) · [CZ](https://compliance.bltech.tech/vat/cz) · [DK](https://compliance.bltech.tech/vat/dk) · [EE](https://compliance.bltech.tech/vat/ee) · [EL](https://compliance.bltech.tech/vat/el) · [FI](https://compliance.bltech.tech/vat/fi) · [HR](https://compliance.bltech.tech/vat/hr) · [HU](https://compliance.bltech.tech/vat/hu) · [LT](https://compliance.bltech.tech/vat/lt) · [LV](https://compliance.bltech.tech/vat/lv) · [MT](https://compliance.bltech.tech/vat/mt) · [NO](https://compliance.bltech.tech/vat/no) · [RO](https://compliance.bltech.tech/vat/ro) · [SI](https://compliance.bltech.tech/vat/si) · [SK](https://compliance.bltech.tech/vat/sk) · [XI](https://compliance.bltech.tech/vat/xi) |
+
+---
+
+## Contributing
+Pull requests adding open-source Factur-X/Peppol tools, Schematron resources, official European tax authority APIs, or verified integration templates are welcome under MIT license.
