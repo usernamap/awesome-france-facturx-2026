@@ -97,3 +97,5 @@ Curated technical reference, specifications, error-code cheat sheets, open-sourc
 Pull requests adding open-source Factur-X/Peppol tools, Schematron resources, official European tax authority APIs, or verified integration templates are welcome under MIT license.
 
 - **Lecteur Factur-X PDF/A-3 & XML EN 16931 (+ Extracteur JSON ERP)**: [Lecteur Factur-X en ligne](https://compliance.bltech.tech/fr/lecteur-factur-x-xml)
+
+- **Prélèvement SEPA XML ISO 20022 (`pain.008`) + Vérificateur ICS (Mod-97)** : [Générateur & Validateur pain.008 FR](https://compliance.bltech.tech/fr/prelevement-sepa-xml-pain008) — contrôle ICS EPC016-08, mandats RUM (`MndtId`/`DtOfSgntr`), CORE/B2B & `CtrlSum` au centime (`POST /v1/generate/sepa-pain008` & `/v1/validate/sepa-pain008`).
