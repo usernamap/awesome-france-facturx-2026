@@ -55,12 +55,14 @@ Curated technical reference, specifications, error-code cheat sheets, open-sourc
 - **[itplr-kosit/validator](https://github.com/itplr-kosit/validator)** (Java) — Official German KoSIT XRechnung / EN 16931 validator.
 
 ### Hosted Stateless APIs, Remote MCP & Automation Templates
-- **[EU/FR 2026 B2B Compliance & Factur-X API (`compliance.bltech.tech`)](https://compliance.bltech.tech/)** — Zero-LLM, stateless Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`13` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with signed SHA-256 receipts:
+- **[EU/FR 2026 B2B Compliance & Factur-X API (`compliance.bltech.tech`)](https://compliance.bltech.tech/)** — Zero-LLM, stateless Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`15` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with self-verifiable signed SHA-256 / HMAC receipts:
+  - **Convert Any PDF (Stripe, Paddle, Puppeteer, Word) or JSON -> Hybrid Factur-X PDF/A-3 (`FlateDecode` + XMP `pdfaid:part=3`, classic `xref` & PDF 1.5+ XRef streams)**: [`POST /v1/embed/facturx-pdf`](https://compliance.bltech.tech/tools/pdf-to-facturx) · [Français](https://compliance.bltech.tech/fr/convertir-pdf-en-factur-x)
   - **Generate EN 16931 Factur-X CII & Peppol UBL 2.1 XML from JSON**: [`POST /v1/generate/facturx-xml`](https://compliance.bltech.tech/tools/facturx-generator) · [Français](https://compliance.bltech.tech/fr/generateur-factur-x)
   - **Extract & Audit Factur-X PDF/A-3 (`FlateDecode` zip-bomb safe) + Live Seller/Buyer INSEE & VIES Cross-Check**: [`POST /v1/audit/facturx-2026`](https://compliance.bltech.tech/tools/factur-x-validator) · [Français](https://compliance.bltech.tech/fr/validateur-factur-x)
   - **1-Call EU/FR Supplier KYB (INSEE SIRENE + VIES Art. 138 + SEPA IBAN Fraud Check)**: [`POST /v1/kyb/eu-supplier`](https://compliance.bltech.tech/tools/kyb-supplier) · [Français](https://compliance.bltech.tech/fr/verification-fournisseur-kyb)
+  - **Zero-Trust Cryptographic Receipt Verifier (SHA-256 & HMAC)**: [`POST /v1/receipts/verify`](https://compliance.bltech.tech/tools/verify-receipt)
   - **Bulk CSV Batch Validator (SIREN, 31-Country VAT, IBAN)**: [`/tools/batch-validator`](https://compliance.bltech.tech/tools/batch-validator)
-  - **Ready-to-import n8n workflow, Postman v2.1 collection & GitHub Actions CI gate**: [`usernamap/eu-b2b-compliance-mcp`](https://github.com/usernamap/eu-b2b-compliance-mcp)
+  - **Ready-to-import Stripe/Node/Python/Make, n8n, Postman v2.1 & GitHub Actions CI kits**: [`usernamap/eu-b2b-compliance-mcp`](https://github.com/usernamap/eu-b2b-compliance-mcp)
 
 ---
 
