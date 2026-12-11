@@ -95,3 +95,5 @@ Curated technical reference, specifications, error-code cheat sheets, open-sourc
 
 ## Contributing
 Pull requests adding open-source Factur-X/Peppol tools, Schematron resources, official European tax authority APIs, or verified integration templates are welcome under MIT license.
+
+- **Lecteur Factur-X PDF/A-3 & XML EN 16931 (+ Extracteur JSON ERP)**: [Lecteur Factur-X en ligne](https://compliance.bltech.tech/fr/lecteur-factur-x-xml)
