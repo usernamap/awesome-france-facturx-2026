@@ -103,3 +103,9 @@ Pull requests adding open-source Factur-X/Peppol tools, Schematron resources, of
 - **Lecteur & Rapprochement Relevé Bancaire ISO 20022 (`camt.053` / `camt.054`)** : [Lecteur CAMT.053 FR vers JSON/CSV](https://compliance.bltech.tech/fr/lecteur-camt053-xml) — parité soldes OPBD/CLBD au centime, détection auto OGM/RF/QRR (`POST /v1/parse/sepa-camt`).
 
 - **Audit de lot multi-factures 2026 & Export CSV Comptable (Pennylane / Odoo / Cegid)** : [Audit de Lot FR](https://compliance.bltech.tech/fr/audit-lot-factures-2026) — extraction HT/TVA/TTC & N° bon de commande `BT-13` (Chorus Pro / GE-ETI).
+
+## Nouveaux Outils Lot CSV / Excel -> Factur-X PDF/A-3 (.zip) & SEPA XML (v2.25.0)
+
+- **Registre Excel / CSV -> Lot de factures Factur-X PDF/A-3 (+ QR SEPA EPC) en `.zip`** : [Convertir CSV / Excel en Factur-X PDF/A-3 (.zip)](https://compliance.bltech.tech/fr/convertir-csv-en-factur-x) (`audit-manifest.csv` avec reçus cryptographiques `SHA-256`, 0 stockage)
+- **Excel / CSV -> Fichier XML SEPA bancaire (`pain.001` & `pain.008`)** : [Convertir CSV / Excel en XML SEPA](https://compliance.bltech.tech/fr/convertir-csv-en-sepa-xml) (Qonto, Shine, BNP, SG)
+- **Testeur REST API Interactif (28 endpoints en 1 clic)** : [REST API Live Runner](https://compliance.bltech.tech/docs/api)
