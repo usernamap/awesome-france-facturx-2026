@@ -106,6 +106,7 @@ Pull requests adding open-source Factur-X/Peppol tools, Schematron resources, of
 
 ## Nouveaux Outils Lot CSV / Excel -> Factur-X PDF/A-3 (.zip) & SEPA XML (v2.25.0)
 
+- **[Convertisseur Visuel XML Factur-X / UBL / XRechnung -> PDF/A-3B lisible](https://compliance.bltech.tech/fr/convertir-xml-factur-x-en-pdf)** — Visualisez instantanément n'importe quel fichier XML e-facture européen (7 formats : Factur-X CII, Peppol UBL, XRechnung, FatturaPA, KSeF, Facturae, ebInterface) en facture A4 lisible et téléchargez un PDF/A-3B hybride avec QR SEPA EPC069-12.
 - **Registre Excel / CSV -> Lot de factures Factur-X PDF/A-3 (+ QR SEPA EPC) en `.zip`** : [Convertir CSV / Excel en Factur-X PDF/A-3 (.zip)](https://compliance.bltech.tech/fr/convertir-csv-en-factur-x) (`audit-manifest.csv` avec reçus cryptographiques `SHA-256`, 0 stockage)
 - **Excel / CSV -> Fichier XML SEPA bancaire (`pain.001` & `pain.008`)** : [Convertir CSV / Excel en XML SEPA](https://compliance.bltech.tech/fr/convertir-csv-en-sepa-xml) (Qonto, Shine, BNP, SG)
 - **Testeur REST API Interactif (28 endpoints en 1 clic)** : [REST API Live Runner](https://compliance.bltech.tech/docs/api)
